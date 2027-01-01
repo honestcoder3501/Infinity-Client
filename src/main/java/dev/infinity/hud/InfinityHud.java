@@ -14,9 +14,13 @@ public class InfinityHud implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         Widgets.load();
+        Features.init();
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("infinityhud", "main"));
         KeyMapping editor = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.infinityhud.editor", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_CONTROL, category));
+
+        Features.zoomKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+                "key.infinityhud.zoom", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_C, category));
 
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (editor.consumeClick()) mc.setScreen(new EditorScreen());

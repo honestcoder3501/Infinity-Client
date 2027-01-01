@@ -54,6 +54,19 @@ final class Widgets {
         };
     }
 
+    /** On/off switch that is only visible in the editor. */
+    static final class Toggle extends Widget {
+        Toggle(String id, int x, int y) { super(id, x, y); }
+        void draw(GuiGraphics g, Minecraft mc, boolean preview) {
+            if (preview) lines(g, mc, List.of(id));
+        }
+    }
+
+    static final Toggle ZOOM = new Toggle("Zoom (C)", 150, 4);
+    static final Toggle CROSSHAIR = new Toggle("Crosshair", 150, 22);
+    static final Toggle FULLBRIGHT = new Toggle("Fullbright", 150, 40);
+    static final Toggle SPRINT = new Toggle("Toggle Sprint", 150, 58);
+
     static final List<Widget> ALL = List.of(
         text("FPS", 4, 4, mc -> List.of(mc.getFps() + " FPS")),
         text("CPS", 4, 22, mc -> List.of(Clicks.text())),
@@ -107,13 +120,17 @@ final class Widgets {
         text("Potions", 80, 4, mc -> {
             List<String> list = new ArrayList<>();
             for (MobEffectInstance e : mc.player.getActiveEffects()) {
+                if (Features.isFullbright(e)) continue;
                 int sec = e.getDuration() / 20;
                 list.add(e.getEffect().value().getDisplayName().getString() + " " + (e.getAmplifier() + 1) + "  "
                         + (e.isInfiniteDuration() ? "∞" : String.format("%d:%02d", sec / 60, sec % 60)));
             }
             return list;
-        })
+        }),
+        text("Combo", 80, 22, mc -> Features.combo > 0 ? List.of(Features.combo + " Combo") : List.of()),
+        ZOOM, CROSSHAIR, FULLBRIGHT, SPRINT
     );
+    static { FULLBRIGHT.on = false; }
 
     static void load() {
         try {
