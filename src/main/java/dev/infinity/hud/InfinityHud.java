@@ -1,0 +1,32 @@
+package dev.infinity.hud;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
+import org.lwjgl.glfw.GLFW;
+
+public class InfinityHud implements ClientModInitializer {
+    @Override
+    public void onInitializeClient() {
+        Widgets.load();
+        KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("infinityhud", "main"));
+        KeyMapping editor = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+                "key.infinityhud.editor", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_CONTROL, category));
+
+        ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            while (editor.consumeClick()) mc.setScreen(new EditorScreen());
+        });
+
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("infinityhud", "hud"), (g, delta) -> {
+            Minecraft mc = Minecraft.getInstance();
+            Clicks.poll(mc);
+            if (mc.player == null || mc.options.hideGui || mc.screen instanceof EditorScreen) return;
+            for (Widgets.Widget w : Widgets.ALL) if (w.on) w.draw(g, mc, false);
+        });
+    }
+}
