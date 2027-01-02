@@ -9,4 +9,4 @@ pluginManagement {
 }
 
 // Should match your modid
-rootProject.name = 'infinity-hud'
+rootProject.name = 'rival-client'

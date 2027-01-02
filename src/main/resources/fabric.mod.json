@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "rivalclient",
+  "version": "${version}",
+  "name": "Rival Client",
+  "icon": "assets/rivalclient/icon.png",
+  "description": "Free customizable HUD.",
+  "environment": "client",
+  "mixins": ["rivalclient.mixins.json"],
+  "entrypoints": { "client": ["dev.rival.client.RivalClient"] },
+  "depends": { "fabricloader": ">=0.18.5", "minecraft": "~1.21.11", "java": ">=21", "fabric-api": "*" }
+}
