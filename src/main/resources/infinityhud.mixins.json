@@ -1,7 +1,0 @@
-{
-  "required": true,
-  "package": "dev.infinity.hud.mixin",
-  "compatibilityLevel": "JAVA_21",
-  "client": ["ZoomMixin"],
-  "injectors": { "defaultRequire": 1 }
-}
